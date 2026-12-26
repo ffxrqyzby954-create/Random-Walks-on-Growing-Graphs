@@ -1,0 +1,499 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\title[Random walks on growing graphs]{Recurrence and occupation times on growing graphs}
+\subjclass[2020]{Primary 60J10. Secondary 60K37, 60J45, 05C81}
+\keywords{Random walk, growing graph, recurrence, zero-one law, Green function, changing environment}
+\hypersetup{pdftitle={Recurrence and occupation times on growing graphs},pdfauthor={Zhouding Liu}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+
+\begin{document}
+\begin{abstract}
+A random walk on a deterministic growing graph with locally finite
+connected union either visits every vertex infinitely often almost surely
+or has a finite expected number of visits to each vertex, uniformly in
+the starting point and starting time. Divergence of the sum of reciprocal
+volumes implies the first alternative. This proves the universality
+conjecture of Dembo, Huang and Sidoravicius for growing lattice domains.
+We give matching bounds for expected occupation times, prove invariance
+under changes of the growth clock by bounded factors, and show that in
+the transient case the normalized Green kernel has a symmetric limit
+as the starting time tends to infinity. The proof uses a bilinear form
+of the current estimate of Li and Park.
+\end{abstract}
+\maketitle
+
+\section{The volume criterion}
+
+Let $G_t$ be a deterministic increasing sequence of simple graphs on
+a countable set, with connected locally finite union. From a vertex
+of positive degree at time $t$ the walk chooses a neighbor in $G_t$
+uniformly, arriving at time $t+1$. Isolated vertices wait until activated.
+We write $V_t$ for the total degree at time $t$, with $1/\infty=0$,
+and disregard any initial times before the first edge appears.
+
+\begin{theorem}\label{dicho}
+Exactly one of the following alternatives holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item From every starting point and time the walk almost surely visits
+every vertex infinitely often.
+\item For every $y$, the total number of visits to $y$ has an exponential
+tail uniformly in the starting point and time, with constants depending
+on $y$.
+\end{enumerate}
+If $\sum_t V_t^{-1}=\infty$, the first alternative holds.
+\end{theorem}
+
+In particular infinite expected occupation at a single vertex for a
+single start implies almost sure recurrence. Huang \cite[Definition 1.4
+and Remark 1.5]{H} distinguishes weak recurrence, defined by this
+expectation, from repeated returns on sample paths. Theorem~\ref{dicho}
+removes that distinction in the increasing setting. It requires neither
+laziness nor estimates of mixing times. As usual, for growth independent
+of the walk the conclusion is conditional on the graph sequence.
+
+\begin{theorem}[Dembo--Huang--Sidoravicius conjecture]\label{DHS}
+Let $d\ge3$. Suppose that the connected increasing domains
+$D_t\subseteq\Z^d$ with their nearest-neighbor edges satisfy
+\[
+ B(0,f(t))\cap\Z^d\subseteq D_t\subseteq B(0,A f(t))\cap\Z^d,
+\]
+where $A<\infty$ and $f$ is positive, nondecreasing and unbounded.
+The walk returns to zero finitely often almost surely if and only if
+$\int_0^\infty f(t)^{-d}\,\dd t<\infty$. More precisely, for all
+integers $s<T$ with $f(s)\ge2$,
+\begin{equation}\label{order}
+ \E_{s,0}\sum_{t=s}^{T-1}\ind_{\{X_t=0\}}
+ \asymp_{d,A} 1+\sum_{t=s}^{T-1}f(t)^{-d}.
+\end{equation}
+The upper bound uses only the inner inclusion and has constant depending
+only on $d$.
+\end{theorem}
+
+This is \cite[Conjecture 1.2]{DHS}. Dembo, Huang and Sidoravicius
+\cite[Theorem 1.4]{DHS} proved the transience assertion and proved
+recurrence for dilations of a regular domain under additional restrictions
+on the scales of growth. Here the shape outside the inner ball may vary
+at every step. In the recurrent direction only a volume bound is needed.
+
+Li and Park \cite[Theorems 1.6 and 1.8]{LP} proved recurrence when the
+limit network is recurrent and transience when the initial network is
+transient. Their accumulated current estimate is the starting point here.
+We apply it to two walks, one of which may start later or be stopped.
+Keeping the diagonal terms in the identity gives the zero-one law and,
+in the transient case, a limiting Green kernel. In Section~\ref{clocks}
+we compare graphs growing at different speeds.
+
+\section{Two currents}\label{algebra}
+
+We allow symmetric edge conductances $c_t(x,y)$, $x\ne y$, increasing
+to finite limits on a locally finite connected union. Let $m_t(x)>0$
+tend to a positive finite limit at each vertex, with
+$m_t(x)\ge\sum_{y\ne x}c_t(x,y)$. Put
+$c_t(x,x)=m_t(x)-\sum_{y\ne x}c_t(x,y)$, so that $P_t(x,y)=c_t(x,y)/m_t(x)$.
+Holding weights need not be monotone. Write $C_t=(c_t(x,y))$ and
+$M_t=\operatorname{diag}(m_t)$. For simple graphs use degree as mass,
+with mass one at an isolated vertex. Throughout, scalar products of
+vertex functions use counting measure.
+
+For each unoriented nonloop edge $e$ fix an orientation and give it an
+interval $(0,c_\infty(e)]$ with Lebesgue measure. Use the orthogonal sum
+of the $L^2$ spaces on these intervals, and put
+\[
+ (\nabla_t f)(e,a)=\ind_{\{a\le c_t(e)\}}(f(e^-)-f(e^+)).
+\]
+For $s\le t$,
+\begin{equation}\label{nested}
+ \ip{\nabla_s f}{\nabla_t g}=\ip{(M_s-C_s)f}{g}.
+\end{equation}
+Only off-diagonal monotonicity enters. Finite-time laws from a fixed
+vertex have finite support.
+
+Start at $(s,x)$. Let $u_t$ be the mass still alive at time $t$,
+where killing may occur upon arrival, and set $u_t=0$ before $s$.
+Write $\rho_t=M_t^{-1}u_t$. Let $D_t$ be the sum of all mass killed
+up to and including $t$, kept at its killing locations. The initial
+particle is alive. Then for $t\ge s$,
+\[
+ u_{t+1}-u_t=-(M_t-C_t)\rho_t-(D_{t+1}-D_t).
+\]
+For a horizon $T>s$ form the vector
+\[
+ Z_T(u)=\left(\sum_{t<T}\nabla_t\rho_t,\
+              \big((M_t+C_t)^{1/2}\rho_t\big)_{t<T}\right).
+\]
+The second component denotes a Gram representation on finitely supported
+functions, since
+\[
+ \ip{f}{(M_t+C_t)f}
+ =\tfrac12\sum_{a,b}c_t(a,b)(f(a)+f(b))^2.
+\]
+In particular the notation requires no bounded-degree assumption.
+
+\begin{lemma}\label{bil}
+For a second such evolution $v$ starting at $(r,y)$, write
+$\xi_t=M_t^{-1}v_t$ and $D'_t$ for its cumulative killed mass.
+Then
+\begin{equation}\label{bilid}
+ \ip{Z_T(u)}{Z_T(v)}
+ =\sum_{t=\max(s,r)}^{T-1}
+ \left(\ip{\delta_x-D_t}{\xi_t}+\ip{\delta_y-D'_t}{\rho_t}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the first component pair all times strictly before $t$ for $u$ with
+time $t$ for $v$. By \eqref{nested} they give
+$\langle\delta_x-D_t-u_t,\xi_t\rangle$. The opposite order gives
+$\langle\delta_y-D'_t-v_t,\rho_t\rangle$. The equal-time term from
+the currents together with the second component gives
+$2\langle u_t,\xi_t\rangle$. Summation yields \eqref{bilid}.
+\end{proof}
+
+For the ordinary walk let
+\[
+ G_{s,T}(x,y)=\sum_{t=s}^{T-1}\frac{\Pp_{s,x}(X_t=y)}{m_t(y)},\qquad
+ G_s(x,y)=\lim_{T\to\infty}G_{s,T}(x,y).
+\]
+The diagonal case of \eqref{bilid} is the identity behind
+\cite[Lemma 2.3]{LP}. In particular
+\begin{equation}\label{squared}
+ 2G_{s,T}(x,x)=\|Z_T(u)\|^2
+ \ge\sum_{t=s}^{T-1}\sum_z u_t(z)^2/m_t(z),
+\end{equation}
+since $\rho_t$ is nonnegative.
+
+\section{No mixed return behavior}
+
+\begin{proposition}\label{escape}
+Let $p$ be the probability of no strictly later return to $x$ from
+$(s,x)$. If $p>0$, then
+\begin{equation}\label{est}
+ \sup_{r\ge s}G_r(x,x)\le\frac{4}{p^2m_s(x)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Kill $u$ at the first strictly later return $\tau$ to $x$ and take
+$v$ to be the ordinary walk starting at $(r,x)$, $r\ge s$. Since
+$D_t=\Pp_{s,x}(\tau\le t)\delta_x$ and $u_t(x)=0$ for $t>s$,
+\[
+ \|Z_T(u)\|^2=2/m_s(x),\qquad
+ \ip{Z_T(u)}{Z_T(v)}\ge p\,G_{r,T}(x,x).
+\]
+Cauchy--Schwarz and \eqref{squared} give \eqref{est}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dicho}]
+We prove the alternatives also for the weighted setting of
+Section~\ref{algebra}. If $p>0$ for some $(s,x)$, the expected number
+of visits to $x$ is uniformly bounded by \eqref{est}, boundedness of
+$m_t(x)$ and the strong Markov property at the first visit at or after
+$s$. Earlier visits cost at most $s$. For any fixed $y$ a fixed path
+from $y$ to $x$ can be followed with probability bounded below by a
+positive constant at all sufficiently late times. Summing the resulting
+inequality for the one-time probabilities transfers the bound to $y$.
+If the uniform expectation bound is $B_y$, Markov's inequality and
+restarting after successive groups of $\lceil 2B_y\rceil$ visits give
+an exponential tail. If no such $p$ exists, the starting vertex is
+visited infinitely often by the strong Markov property. Repeated trials
+of a fixed path, spaced by at least its length, give infinitely many
+visits to each vertex.
+
+For an ordinary walk on a growing graph started at a nonisolated vertex,
+$u_t$ is supported on the vertices of positive degree. In the quadratic
+form for $M_t+C_t$, restrict to those vertices. Jensen's inequality
+with weights $c_t(a,b)/V_t$ gives
+\[
+ \ip{\rho_t}{(M_t+C_t)\rho_t}\ge
+ \frac{1}{2V_t}\left(\sum_{a,b}c_t(a,b)
+       (\rho_t(a)+\rho_t(b))\right)^2=\frac{2}{V_t}.
+\]
+Here and below the volume bound is trivial at infinite volume, and the
+sum excludes artificial holding weights on isolated vertices. Hence
+\begin{equation}\label{volume}
+ G_{s,T}(x,x)\ge\sum_{t=s}^{T-1} V_t^{-1}.
+\end{equation}
+Divergence rules out the second alternative.
+\end{proof}
+
+\section{A flow inside the growing domain}
+
+\begin{lemma}\label{flow}
+Let $Q_R=[0,R-1]^d\cap\Z^d$, $\nu_R$ uniform on $Q_R$ and $R=2^k$.
+There are flows $F_R$ supported in $Q_R$ with divergence
+$\delta_0-\nu_R$ and
+\[
+ F_1=0,\qquad \|F_{2R}-F_R\|_2\le C_d R^{1-d/2},
+\]
+in the edge norm for unit conductances.
+\end{lemma}
+\begin{proof}
+Starting with $\nu_R$, double the side lengths one coordinate at a time.
+To double one side keep half the mass in place and move the other half
+by $R$ in the positive coordinate direction along straight segments.
+Each edge carries at most $R^{1-d}$ in this operation, and at most
+$C_d R^d$ edges are used. Add these $d$ flows to $F_R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{DHS}]
+Choose the largest dyadic $R(t)\le\max(1,f(t)/(2\sqrt d))$.
+Then $Q_{R(t)}$ lies inside the domain and
+$R(t)^{-d}\le C_d f(t)^{-d}$ for $t\ge s$. Write
+$J_j=\sum_{t=s}^{j-1}\nabla_t\rho_t$ for the walk started at $(s,0)$ and
+$G=G_{s,T}(0,0)$. By \eqref{squared}, $\|J_j\|\le\sqrt{2G}$ for
+$s\le j\le T$. Testing the divergence of $F_{R(t)}$ against $\rho_t$
+gives
+\[
+ G=\sum_{t=s}^{T-1}\ip{F_{R(t)}}{J_{t+1}-J_t}
+       +\sum_{t=s}^{T-1}\ip{\nu_{R(t)}}{\rho_t}.
+\]
+The total variation of the sequence of flows in edge norm, including
+the norm of its last member, is bounded by
+$2C_d\sum_{k\ge0}2^{k(1-d/2)}<\infty$. Summation by parts bounds
+the first term by $C'_d\sqrt G$. Cauchy--Schwarz and \eqref{squared}
+bound the second by $(2G\sum_t R(t)^{-d})^{1/2}$ since positive degrees
+are at least one. Dividing by $\sqrt G$ proves the upper bound.
+The lower bound follows from \eqref{volume}, $V_t\le C_{d,A} f(t)^d$
+and the starting visit. The sum and integral have the same convergence
+by monotonicity. Apply Theorem~\ref{dicho}.
+\end{proof}
+
+\section{The Green kernel at late starting times}\label{late}
+
+The transient case need not behave like the static limit even at very
+late starting times. There is nevertheless a symmetric limiting kernel.
+
+\begin{theorem}\label{green}
+In the transient alternative of Theorem~\ref{dicho}, including the
+weighted setting of Section~\ref{algebra}, the limits
+$K(x,y)=\lim_{s\to\infty} G_s(x,y)$ exist. The kernel is symmetric and
+positive semidefinite, and
+\[
+ (M_\infty-C_\infty)K(\cdot,y)=\delta_y .
+\]
+It dominates entrywise the normalized Green kernel of the static limit.
+The excess is harmonic in each variable. If $\tau_y$ denotes the first
+visit to $y$ at or after the start and $\tau_x^+$ the first strictly
+later visit to $x$, then
+\begin{align*}
+ \lim_{s\to\infty}\Pp_{s,x}(\tau_y<\infty)&=K(x,y)/K(y,y),\\
+ \lim_{s\to\infty}\Pp_{s,x}(\tau_x^+=\infty)&=1/(m_\infty(x)K(x,x)).
+\end{align*}
+\end{theorem}
+\begin{proof}
+The infinite-horizon kernels are bounded uniformly in $s,x$ for fixed
+$y$ by the visit bound and $\inf_t m_t(y)>0$. For ordinary walks
+started at $(s,x)$ and $(r,y)$, $s\le r$, let $T$ tend to infinity in
+the \emph{scalar products} in \eqref{bilid}. This gives vectors
+$Z_s^x$ in a common real Hilbert space with
+\begin{equation}\label{gram}
+ \ip{Z_s^x}{Z_r^y}
+  =G_r(y,x)+\sum_{t\ge r}\Pp_{s,x}(X_t=y)/m_t(y).
+\end{equation}
+Indeed each finite Gram matrix has a positive semidefinite limit. Take
+the span of formal symbols with these scalar products, quotient the
+null space and complete. No norm convergence of finite-horizon currents
+is needed.
+
+For each $y$, the sequence $Z_r^y$ is bounded since its squared norms
+are $2G_r(y,y)$. If $W^y$ is any weak subsequential limit, then
+\eqref{gram} shows that $\langle Z_s^x,W^y\rangle$ is independent of
+$s$ for every $x$. It equals $\langle W^x,W^y\rangle$ for \emph{every}
+weak subsequential limit $W^x$. For two possible limits of the same
+sequence, their mutual inner product is therefore both squared norms.
+They coincide, so $Z_r^y$ converges weakly. Applying \eqref{gram} again
+yields
+\[
+ \lim_{r\to\infty}G_r(y,x)=\ip{W^x}{W^y}.
+\]
+The first-step equation for $G_s$ passes to the limit by local finiteness.
+Finite segments converge to those of the limiting chain, which gives
+entrywise domination by taking successively longer segments. In particular
+the static limit is transient. Subtracting its Green equation gives
+the harmonicity claim.
+
+At the first visit to $y$, the remaining expected normalized occupation,
+including that visit, is $G_{\tau_y}(y,y)$. Its difference from $K(y,y)$
+on $\{\tau_y<\infty\}$ is bounded by $\sup_{t\ge s}|G_t(y,y)-K(y,y)|$.
+This proves the hitting formula. For returns separate the initial term
+$1/m_s(x)$ and repeat the argument at $\tau_x^+$.
+\end{proof}
+
+\begin{example}\label{wedge}
+Take $k$ copies of $\Z^3$ joined at their origins $o$. Keep one entire
+copy from the start. In the others grow balls of radius $n$ in stages.
+Choose each stage long enough that a walk anywhere in one of those balls
+hits $o$ within the stage with probability at least $1-2^{-n}$ if started
+at its beginning. This is possible by finiteness. Any excursion into
+these copies returns almost surely, by applying the bounds at later
+stage beginnings. An excursion into the full copy has the usual probability
+$p>0$ of no return. Thus from every start time at $o$ the escape probability
+is $p/k$, and $G_s(o,o)=1/(6p)$ since each visit has mass $6k$.
+The normalized static Green function of the limit at $o$ is $1/(6kp)$.
+The ratio can be arbitrarily large.
+\end{example}
+
+\section{Changing the growth clock}\label{clocks}
+
+Theorem~\ref{dicho} makes the two implications in
+\cite[Conjectures 7.1 and 7.3]{LP} equivalent. The first is
+\cite[Conjecture 1.8]{DHS}. We prove both when the growth clocks are
+comparable, allowing the graphs to be unordered at individual times.
+
+\begin{theorem}\label{speed}
+Let $(A_t),(B_t)$ be two increasing sequences of simple graphs as in
+Section~1, with a common vertex set. Suppose that for some integer $L\ge1$
+\begin{equation}\label{clock}
+ A_t\subseteq B_{L(t+1)},\qquad B_t\subseteq A_{L(t+1)}
+ \qquad(t\ge0).
+\end{equation}
+Then the walks have the same recurrence type. In fact their normalized
+expected occupations at a common starting vertex through any horizon
+are comparable, with constants depending only on $L$ and the two initial
+masses there.
+\end{theorem}
+
+\begin{proof}
+Use the common union edge space for currents. Start both walks at $o$
+at time zero, and use a common horizon $T$. Write $u_t,v_t$ for their
+probability masses, $\rho_t,\xi_t$ for their densities with respect to
+$m_t^A,m_t^B$, and $R_A,R_B$ for their respective normalized expected
+occupations of $o$. Put
+\[
+ a_t^2=\sum_x u_t(x)^2/m_t^A(x),\qquad
+ b_t^2=\sum_x v_t(x)^2/m_t^B(x).
+\]
+Both sequences are nonincreasing by contraction in the current reversible
+measure and increase of the masses. By \eqref{squared},
+$\sum_{t<T}a_t^2\le2R_A$, and similarly for $b$.
+
+Let $I_j=[2^j-1,2^{j+1}-1)\cap[0,T)$ in integer time, and put
+$J_j^A=\sum_{t\in I_j}\nabla_t^A\rho_t$, with analogous notation for
+$B$. Then
+\begin{equation}\label{block}
+ \sum_j\|J_j^A\|^2\le C R_A,\qquad
+ \sum_j\|J_j^B\|^2\le C R_B.
+\end{equation}
+Indeed, restarting the identity \eqref{bilid} with initial distribution
+$u_l$ at the left endpoint $l$ of a nonempty block gives
+\[
+ \|J_j^A\|^2\le 2\sum_{t\in I_j}\ip{u_l}{\rho_t}
+ \le 2|I_j|a_l^2 .
+\]
+For $j\ge1$ the preceding block has length $2^{j-1}$ and $a_t\ge a_l$
+there. This proves \eqref{block}.
+
+Choose $h\ge2$ with $2^{h-1}\ge 2L$. Expand
+$\langle\sum_i J_i^A,\sum_j J_j^B\rangle$. Its magnitude is at most
+$2\sqrt{R_AR_B}$ by \eqref{squared}, and the terms $|i-j|<h$ cost at
+most $C h\sqrt{R_AR_B}$ in total by \eqref{block}. For $j\ge h$ with
+$I_j$ nonempty set $l_j=2^{j-h+1}-1$. All $A$-edges at times $s<l_j$
+are present in $B$ at each $t\in I_j$, by \eqref{clock}. Consequently
+\[
+ \sum_{i\le j-h}\ip{J_i^A}{J_j^B}
+ = \sum_{t\in I_j}\big(\xi_t(o)-\ip{u_{l_j}}{\xi_t}\big).
+\]
+The error terms in this equality, summed over $j$, are bounded by
+\[
+ \sum_{j\ge h}\sum_{t\in I_j}a_{l_j}b_t
+ \le \left(\sum_{j\ge h}|I_j|a_{l_j}^2\right)^{1/2}
+     (2R_B)^{1/2}\le C_h\sqrt{R_AR_B}.
+\]
+Here $m_{l_j}^A\le m_t^B$ by the choice of $h$, and the last bound uses
+the disjoint preceding blocks $I_{j-h}$. The reversed order gives the
+corresponding sum for $A$. The finitely many initial blocks contribute
+at most $2^h$ to either occupation, since masses are at least one.
+We conclude
+\[
+ R_A+R_B\le C_h\sqrt{R_AR_B}+2^{h+1}.
+\]
+Each occupation includes the initial reciprocal mass. Absorbing the last
+term proves comparability, and Theorem~\ref{dicho} proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cts}
+For increasing graphs of uniformly bounded degree, recurrence type is
+the same for discrete time, continuous time with a rate-one clock and
+uniform choice of neighbor, and continuous time with rate one per incident
+edge. In continuous time take the graph constant on $[n,n+1)$.
+\end{corollary}
+\begin{proof}
+In the proof of Theorem~\ref{speed} one may replace the mass at every
+vertex in either evolution by a common constant $D$ bounding the degrees,
+adding holding weight to make up the difference. In the separated-block
+estimates, $m_{l_j}^A\le Dm_t^B$ and the reverse bound suffice.
+The early-block estimate and the contraction remain valid.
+
+Sample the constant-speed walk at rate-one Poisson times, and construct
+the edge-rate walk by uniformization at rate $D$. Conditional on the clock,
+the two discrete chains use the graphs at the successive clock times,
+with degree mass or constant mass $D$, respectively. The Poisson strong
+law gives \eqref{clock} between each sampled sequence and the original
+one with some finite random $L$, by increasing it to cover the initial
+indices. Apply the comparison and the zero-one law conditionally. The
+clock times diverge and the walk is constant between them.
+\end{proof}
+
+Condition \eqref{clock} includes running the same growth sequence at two
+different positive constant speeds. The comparison for two arbitrary
+ordered growth sequences, with no bound on the delay of an edge, remains
+open here. The separated-block calculation uses both inclusions.
+
+\begin{thebibliography}{9}
+\bibitem{DHS}
+A. Dembo, R. Huang and V. Sidoravicius,
+Walking within growing domains: recurrence versus transience,
+\emph{Electron. J. Probab.} \textbf{19} (2014), no. 106, 1--20.
+\href{https://arxiv.org/abs/1312.4610}{arXiv:1312.4610}.
+
+\bibitem{H}
+R. Huang, On random walk on growing graphs,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.}
+\textbf{55} (2019), 1149--1162.
+\href{https://doi.org/10.1214/18-AIHP913}{doi:10.1214/18-AIHP913}.
+
+\bibitem{LP} R. Li and J. Park, Recurrence and transience of random walks
+in monotonically changing environments, 2026.
+\href{https://arxiv.org/abs/2609.28848v2}{arXiv:2609.28848v2}.
+\end{thebibliography}
+\end{document}
