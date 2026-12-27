@@ -34,7 +34,7 @@ The proof develops a bilinear form of the current identity of [Li and Park](http
 
 [First version, 5 pages](Growing_Graphs.pdf) · [First version source](Growing_Graphs.tex)
 
-This is an AI-assisted, unrefereed proof. Independent checks of the stopped current identity, the Green kernel limit and the entropy and flow bounds are welcome.
+This proof has not been peer reviewed. Independent checks of the stopped current identity, the Green kernel limit and the entropy and flow bounds are welcome.
 
 Build with `latexmk -pdf Growing_Graphs_v2.tex` using TeX Live.
 
